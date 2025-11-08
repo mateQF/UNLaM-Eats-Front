@@ -1,0 +1,81 @@
+<div class="container">
+  <div class="card">
+    <h1>Checkout</h1>
+    <div class="hr"></div>
+    <div
+      style="
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      "
+    >
+      <div>
+        <div style="font-size: 0.9rem; color: #9aa4b2">Estás por pagar</div>
+        <div style="font-size: 1.6rem; font-weight: 700; margin-top: 2px">{{ totalPreview }}</div>
+      </div>
+      <div style="text-align: right">
+        <div style="font-size: 0.9rem; color: #9aa4b2">Orden</div>
+        <div style="font-weight: 600">{{ form.value.orderId }}</div>
+      </div>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <div>
+          <label class="label">Order ID</label>
+          <input class="input" type="number" formControlName="orderId" />
+        </div>
+        <div>
+          <label class="label">User ID</label>
+          <input class="input" type="number" formControlName="userId" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="label">Monto (pesos)</label>
+          <input
+            class="input"
+            inputmode="decimal"
+            placeholder="0,00"
+            formControlName="amountPesos"
+          />
+        </div>
+        <div>
+          <label class="label">Moneda</label>
+          <select class="select" formControlName="currency">
+            <option value="ARS">ARS</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label class="label">Método</label>
+          <select class="select" formControlName="method">
+            <option value="card">Tarjeta</option>
+            <option value="cash">Efectivo</option>
+            <option value="transfer">Transferencia</option>
+            <option value="pix">Pix</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="label">Descripción</label>
+        <input class="input" type="text" formControlName="description" />
+      </div>
+
+      <div class="hr"></div>
+
+      <button class="btn" type="submit" [disabled]="loading() || form.invalid">
+        {{ loading() ? 'Procesando…' : 'Pagar' }}
+      </button>
+
+      <p *ngIf="error()" style="margin-top: 12px; color: #fca5a5">{{ error() }}</p>
+    </form>
+  </div>
+</div>
